@@ -1,7 +1,7 @@
 {
   "id": "com.github.htxryan.tally",
   "name": "Tally",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "api": 1,
   "description": "A counter you keep in your notebook: count anything, on any device.",
   "author": "Ryan Henderson",
