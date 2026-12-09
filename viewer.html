@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+      html, body { height: 100%; margin: 0; }
+      body {
+        display: grid; place-items: center;
+        background: var(--pm-bg); color: var(--pm-fg);
+        font-family: var(--pm-font-body, system-ui);
+      }
+      .tally { display: grid; justify-items: center; gap: 24px; }
+      output { font-size: 96px; font-weight: var(--pm-weight-semibold, 600); font-variant-numeric: tabular-nums; }
+      .buttons { display: flex; gap: 12px; }
+      button {
+        min-width: 64px; height: 48px; padding: 0 16px; border-radius: 8px;
+        border: 1px solid var(--pm-border); background: var(--pm-raised, transparent); color: var(--pm-fg);
+        font: inherit; font-size: 24px; cursor: pointer;
+      }
+      button:hover { background: var(--pm-hover); }
+      button.reset { font-size: var(--pm-text-field, 14px); color: var(--pm-muted); }
+    </style>
+  </head>
+  <body>
+    <main class="tally">
+      <output id="count" aria-live="polite">0</output>
+      <div class="buttons">
+        <button id="down" aria-label="Count Down">−</button>
+        <button id="up" aria-label="Count Up">+</button>
+      </div>
+      <button id="reset" class="reset">Reset</button>
+    </main>
+    <script>
+      const FILE = 'tally.json';
+      const shown = document.getElementById('count');
+      let count = 0;
+      const show = () => (shown.textContent = String(count));
+      async function load() {
+        try {
+          count = JSON.parse(await penmoss.call('item.files.read', { path: FILE })).count || 0;
+        } catch {
+          count = 0;
+        }
+        show();
+      }
+      async function set(next) {
+        count = next;
+        show();
+        await penmoss.call('item.files.write', { path: FILE, text: JSON.stringify({ count }) + '\n' });
+      }
+      document.getElementById('up').onclick = () => set(count + 1);
+      document.getElementById('down').onclick = () => set(count - 1);
+      document.getElementById('reset').onclick = () => set(0);
+      // Another device's change arrives as the item's files changing.
+      penmoss.on('item.files', load);
+      penmoss.on('item.file.changed', load);
+      load().then(() => (document.body.dataset.ready = 'yes'));
+    </script>
+  </body>
+</html>

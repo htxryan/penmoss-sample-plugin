@@ -1,0 +1,20 @@
+{
+  "id": "com.github.htxryan.tally",
+  "name": "Tally",
+  "version": "1.0.0",
+  "api": 1,
+  "description": "A counter you keep in your notebook: count anything, on any device.",
+  "author": "Ryan Henderson",
+  "homepage": "https://github.com/htxryan/penmoss-sample-plugin",
+  "kinds": [
+    {
+      "id": "tally",
+      "name": "Tally",
+      "icon": "checklist",
+      "storage": "files",
+      "extension": "tally",
+      "viewer": "viewer.html",
+      "new": { "title": "New Tally…" }
+    }
+  ]
+}
